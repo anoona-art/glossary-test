@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Glossary Component</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Condensed:wght@900&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+<style>
+  body {
+    margin:0;
+    font-family: 'Public Sans', system-ui, sans-serif;
+    background:#f6f8fb;
+  }
+
+  /* --- Glossary --- */
+  #glossaryBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #0aa6bf;
+    color: white;
+    border: none;
+    padding: 14px 16px;
+    border-radius: 9999px;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 9999;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(10,166,191,.25);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #glossaryBtn i { font-size: 18px; }
+
+  #glossaryBtn:hover {
+    background-color: #0b8fa4;
+  }
+
+  #glossaryPopup {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: min(380px, 92vw);
+    max-height: 50vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #dbe3ee;
+    border-radius: 14px;
+    padding: 16px;
+    z-index: 10000;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, .18);
+  }
+
+  #glossaryPopup h3 {
+    margin: 0 0 8px 0;
+    font-family: 'Archivo Condensed', sans-serif;
+    letter-spacing: -0.5px;
+    color: #14264B;
+    font-size: 24px;
+  }
+
+  #glossaryPopup ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #glossaryPopup li {
+    margin: 8px 0;
+    color: #334155;
+  }
+
+  #glossaryClose {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #6b7a90;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Glossary button and popup -->
+  <button id="glossaryBtn" aria-controls="glossaryPopup" aria-expanded="false">
+    <i class="fas fa-book"></i> Glossary
+  </button>
+
+  <div id="glossaryPopup" role="dialog" aria-modal="true" aria-label="Glossary">
+    <button id="glossaryClose" aria-label="Close glossary">&times;</button>
+    <h3>Glossary</h3>
+    <ul>
+      <li><b>ábaco:</b> A manual counting tool with beads, traditionally used to teach arithmetic to children.</li><br>
+      <li><b>abuelo:</b> Grandfather; a male ancestor, often a beloved family figure with wisdom and stories.</li><br>
+      <li><b>búho:</b> A nocturnal bird known for its keen vision and quiet flight, often symbolizing wisdom.</li><br>
+      <li><b>barco:</b> A large vessel designed to travel on water; used for transport, fishing, or recreation.</li><br>
+      <li><b>cielo:</b> The expanse above Earth where clouds and celestial bodies are seen; often associated with weather or spiritual ideas.</li><br>
+      <li><b>canción:</b> A song; a musical composition with lyrics meant to be sung.</li><br>
+      <li><b>dientes:</b> Hard structures in the mouth for biting and chewing, essential in eating and articulation.</li><br>
+      <li><b>desayuno:</b> Breakfast; the first meal of the day, often light and varied across cultures.</li><br>
+      <li><b>elefante:</b> A large mammal with a trunk and tusks, native to Africa and Asia.</li><br>
+      <li><b>estrella:</b> A luminous celestial body made of plasma; stars are visible in the night sky.</li><br>
+    </ul>
+  </div>
+
+  <script>
+    (function() {
+      var btn = document.getElementById('glossaryBtn');
+      var popup = document.getElementById('glossaryPopup');
+      var close = document.getElementById('glossaryClose');
+
+      function toggle(open) {
+        var willOpen = (typeof open === 'boolean') ? open : (popup.style.display !== 'block');
+        popup.style.display = willOpen ? 'block' : 'none';
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      }
+
+      btn.addEventListener('click', function() { toggle(); });
+      close.addEventListener('click', function() { toggle(false); });
+
+      document.addEventListener('click', function(e) {
+        if (!popup.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+          toggle(false);
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') toggle(false);
+      });
+    })();
+  </script>
+
+</body>
+</html>
